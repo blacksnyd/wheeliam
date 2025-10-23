@@ -1,0 +1,17 @@
+# config/packages/nelmio_cors.yaml
+
+nelmio_cors:
+    defaults:
+        origin_regex: true
+        allow_origin: 
+            - '^https?://localhost(:[0-9]+)?$'
+            - '^https?://127\.0\.0\.1(:[0-9]+)?$'
+            - '^https?://wheeliam\.webatif\.fr$'
+        allow_methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']
+        allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With']
+        allow_credentials: true
+        expose_headers: ['Link']
+        max_age: 3600
+    paths:
+        '^/api/': ~
+        '^/': ~

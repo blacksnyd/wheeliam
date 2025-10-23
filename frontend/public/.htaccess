@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Si le fichier/dossier existe, on le sert directement
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Proxy des requêtes /api vers le backend
+  RewriteCond %{REQUEST_URI} ^/api
+  RewriteRule ^api/(.*)$ /backend/public/index.php/$1 [L,P,QSA]
+  
+  # Sinon, on sert index.html (React Router)
+  RewriteRule . /index.html [L]
+</IfModule>
+
+
