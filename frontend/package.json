@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "rimraf public/build && vite build",
+    "build": "vite build --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,5 +21,3 @@
     "vite": "^5.0.8"
   }
 }
-
-

@@ -15,9 +15,8 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: '../backend/public',
+    outDir: 'dist',
     assetsDir: 'assets',
-    emptyOutDir: false, // Important : ne pas vider tout public/ (sinon index.php est supprimé !)
+    emptyOutDir: true
   }
 })
-

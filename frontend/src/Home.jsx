@@ -133,6 +133,8 @@ const Home = () => {
       setWinner(null);
     }
   }, [prizeNumber, data]);
+  console.log('VITE_API_URL:', import.meta.env.VITE_API_URL);
+  console.log('Toutes les env vars:', import.meta.env);
 
   const handleAddUserToWheel = (user) => {
     const alreadyExists = data.some(item => item.option === user.username);
@@ -319,4 +321,3 @@ const Home = () => {
 };
 
 export default Home;
-

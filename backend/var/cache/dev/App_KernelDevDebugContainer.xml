@@ -258,20 +258,20 @@
       </parameter>
     </parameter>
     <parameter key="nelmio_cors.map" type="collection">
-      <parameter key="^/api/" type="collection"/>
       <parameter key="^/" type="collection"/>
     </parameter>
     <parameter key="nelmio_cors.defaults" type="collection">
       <parameter key="allow_origin" type="collection">
         <parameter>^https?://localhost(:[0-9]+)?$</parameter>
         <parameter>^https?://127\.0\.0\.1(:[0-9]+)?$</parameter>
-        <parameter>^https?://wheeliam\.webatif\.fr$</parameter>
+        <parameter>^https://wheeliam\.webatif\.fr$</parameter>
       </parameter>
       <parameter key="allow_credentials">true</parameter>
       <parameter key="allow_headers" type="collection">
         <parameter>content-type</parameter>
         <parameter>authorization</parameter>
         <parameter>x-requested-with</parameter>
+        <parameter>x-csrf-token</parameter>
       </parameter>
       <parameter key="allow_private_network">false</parameter>
       <parameter key="expose_headers" type="collection">
@@ -440,6 +440,16 @@
       <call method="setContainer">
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\DefaultController"/>
       </call>
+    </service>
+    <service id="App\EventSubscriber\ApiSecuritySubscriber" class="App\EventSubscriber\ApiSecuritySubscriber" autowire="true" autoconfigure="true">
+      <tag name="kernel.event_subscriber"/>
+      <tag name="container.hot_path"/>
+    </service>
+    <service id="App\EventSubscriber\RateLimitSubscriber" class="App\EventSubscriber\RateLimitSubscriber" autowire="true" autoconfigure="true">
+      <tag name="kernel.event_subscriber"/>
+      <tag name="container.hot_path"/>
+      <argument type="service" id="request_stack"/>
+      <argument>/Applications/MAMP/htdocs/wheeliam/backend/var/cache/dev/rate_limit</argument>
     </service>
     <service id="App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
@@ -2894,6 +2904,22 @@
           <argument>onResponse</argument>
         </argument>
         <argument>-10</argument>
+      </call>
+      <call method="addListener">
+        <argument>kernel.request</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="App\EventSubscriber\ApiSecuritySubscriber"/>
+          <argument>onKernelRequest</argument>
+        </argument>
+        <argument>10</argument>
+      </call>
+      <call method="addListener">
+        <argument>kernel.request</argument>
+        <argument type="collection">
+          <argument type="service_closure" id="App\EventSubscriber\RateLimitSubscriber"/>
+          <argument>onKernelRequest</argument>
+        </argument>
+        <argument>5</argument>
       </call>
       <call method="addListener">
         <argument>kernel.controller_arguments</argument>
@@ -7472,6 +7498,10 @@
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\DefaultController" class="App\Controller\DefaultController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\DefaultController" class="App\Controller\DefaultController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\DefaultController" class="App\Controller\DefaultController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\EventDispatcher\EventSubscriberInterface.0.App\EventSubscriber\ApiSecuritySubscriber" class="App\EventSubscriber\ApiSecuritySubscriber" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\EventSubscriber\ApiSecuritySubscriber" class="App\EventSubscriber\ApiSecuritySubscriber" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\EventDispatcher\EventSubscriberInterface.0.App\EventSubscriber\RateLimitSubscriber" class="App\EventSubscriber\RateLimitSubscriber" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\EventSubscriber\RateLimitSubscriber" class="App\EventSubscriber\RateLimitSubscriber" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\SpinHistoryRepository" class="App\Repository\SpinHistoryRepository" autowire="true" abstract="true"/>
